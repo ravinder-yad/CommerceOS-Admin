@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Crisp White & Blue Light Mode */
+  --admin-bg: 244 247 254;      /* #F4F7FE */
+  --admin-card: 255 255 255;    /* #FFFFFF */
+  --admin-hover: 248 250 252;   /* #F8FAFC */
+  --admin-border: 226 232 240;  /* #E2E8F0 */
+  --admin-primary: 37 99 235;   /* #2563EB (Blue 600) */
+  --admin-text: 30 41 59;       /* #1E293B */
+  --admin-muted: 100 116 139;   /* #64748B */
+}
+
+html.dark {
+  /* Deep Blue Dark Mode */
+  --admin-bg: 11 20 55;         /* #0B1437 */
+  --admin-card: 17 28 68;       /* #111C44 */
+  --admin-hover: 26 42 108;     /* #1A2A6C */
+  --admin-border: 30 45 98;     /* #1E2D62 */
+  --admin-primary: 59 130 246;  /* #3B82F6 (Blue 500) */
+  --admin-text: 255 255 255;    /* #FFFFFF */
+  --admin-muted: 143 155 186;   /* #8F9BBA */
+}
+
+@layer base {
+
+  body {
+    @apply bg-admin-bg text-admin-text font-sans antialiased;
+  }
+}
+
+@layer components {
+  .admin-card {
+    @apply bg-admin-card border border-admin-border rounded-[24px] p-6 transition-all duration-300 shadow-sm;
+  }
+  .admin-card:hover {
+    border-color: rgb(var(--admin-primary));
+    @apply shadow-xl -translate-y-1;
+  }
+  .dark .admin-card {
+    @apply shadow-none;
+  }
+  .dark .admin-card:hover {
+    border-color: rgb(var(--admin-primary));
+  }
+  
+  .glass-effect {
+    @apply bg-white/50 dark:bg-white/5 backdrop-blur-xl border border-black/5 dark:border-white/10;
+  }
+  
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-admin-muted font-bold text-sm;
+  }
+  
+  .sidebar-link.active {
+    @apply bg-admin-hover text-admin-primary border-r-2 border-admin-primary;
+  }
+  
+  /* Global Scrollbar Reset for Silent Luxury */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #262A33 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #262A33;
+    border-radius: 10px;
+    border: 2px solid transparent;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #D4AF37;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .thin-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    background: #262A33;
+    border-radius: 10px;
+  }
+  .thin-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #D4AF37;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
